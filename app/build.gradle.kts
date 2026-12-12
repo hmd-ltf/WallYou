@@ -72,6 +72,13 @@ android {
         kotlinCompilerExtensionVersion = "1.5.15"
     }
 
+    lint {
+        // older findings are listed in lint-baseline.xml, so that lint only fails on new ones
+        baseline = file("lint-baseline.xml")
+        // new strings are translated later on Weblate
+        warning += "MissingTranslation"
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -133,4 +140,15 @@ dependencies {
 
     // Desugaring
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+
+    constraints {
+        // the test libraries need 1.2.0, but the app's own classpath (which the test classpath has to
+        // match exactly) only pulls in 1.1.0 transitively, so lint and androidTest couldn't resolve
+        implementation("androidx.concurrent:concurrent-futures:1.2.0") {
+            because("androidx.test.ext:junit 1.3.0 and espresso-core 3.7.0 require it")
+        }
+        implementation("androidx.concurrent:concurrent-futures-ktx:1.2.0") {
+            because("androidx.test.ext:junit 1.3.0 and espresso-core 3.7.0 require it")
+        }
+    }
 }
