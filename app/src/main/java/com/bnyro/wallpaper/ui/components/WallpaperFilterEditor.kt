@@ -19,6 +19,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +39,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.bnyro.wallpaper.R
 import com.bnyro.wallpaper.db.obj.Wallpaper
+import com.bnyro.wallpaper.enums.MultiState
 import com.bnyro.wallpaper.enums.ResizeMethod
 import com.bnyro.wallpaper.ext.rememberZoomState
 import com.bnyro.wallpaper.ext.zoomArea
@@ -104,6 +106,15 @@ fun WallpaperFilterEditor(
                 0f
             )
         )
+    }
+
+    // close the editor once the edited wallpaper has been applied,
+    // the result ("Applying wallpaper… Success!") is shown by the wallpaper view below
+    LaunchedEffect(wallpaperHelperModel.setWallpaperState) {
+        if (wallpaperHelperModel.setWallpaperState == MultiState.SUCCESS) {
+            showModeSelection = false
+            onDismissRequest()
+        }
     }
 
     FullscreenDialog(

@@ -203,7 +203,11 @@ fun WallpaperView(
         }
 
         cachedBitmap?.takeIf { showEditView }?.let { cachedBitmap ->
-            WallpaperFilterEditor(wallpaper = wallpaper, cachedBitmap) {
+            WallpaperFilterEditor(
+                wallpaper = wallpaper,
+                bitmap = cachedBitmap,
+                wallpaperHelperModel = wallpaperHelperModel
+            ) {
                 showEditView = false
             }
         }
