@@ -47,6 +47,7 @@ import com.bnyro.wallpaper.enums.ThemeMode
 import com.bnyro.wallpaper.ext.formatBinarySize
 import com.bnyro.wallpaper.obj.WallpaperConfig
 import com.bnyro.wallpaper.ui.components.ButtonWithIcon
+import com.bnyro.wallpaper.ui.components.FiltersOnBanner
 import com.bnyro.wallpaper.ui.components.WallpaperChangerPrefDialog
 import com.bnyro.wallpaper.ui.components.about.AboutContainer
 import com.bnyro.wallpaper.ui.components.prefs.AccountPref
@@ -55,6 +56,7 @@ import com.bnyro.wallpaper.ui.components.prefs.ListPreference
 import com.bnyro.wallpaper.ui.components.prefs.SettingsCategory
 import com.bnyro.wallpaper.ui.models.MainModel
 import com.bnyro.wallpaper.util.BackupHelper
+import com.bnyro.wallpaper.util.ImageFilters
 import com.bnyro.wallpaper.util.OfflineSyncWorker
 import com.bnyro.wallpaper.util.OfflineWallpaperHelper
 import com.bnyro.wallpaper.util.Preferences
@@ -230,6 +232,19 @@ fun SettingsPage(
                 ) {
                     var wallpaperConfigDialogIndex by remember {
                         mutableStateOf<Int?>(null)
+                    }
+
+                    // rules that apply image filters use the global Edit filters
+                    if (wallpaperConfigs.any { it.applyImageFilters }) {
+                        val imageFilters by ImageFilters.rememberStored()
+                        FiltersOnBanner(
+                            filters = imageFilters,
+                            onReset = { ImageFilters.reset() },
+                            showDescription = true,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 5.dp)
+                        )
                     }
 
                     wallpaperConfigs.forEachIndexed { index, wallpaperConfig ->

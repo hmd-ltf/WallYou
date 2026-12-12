@@ -54,6 +54,7 @@ import com.bnyro.wallpaper.ui.components.prefs.MultiSelectionBlockPreference
 import com.bnyro.wallpaper.ui.components.prefs.SettingsCategory
 import com.bnyro.wallpaper.ui.nav.DrawerScreens
 import com.bnyro.wallpaper.util.FavoritesHelper
+import com.bnyro.wallpaper.util.ImageFilters
 import com.bnyro.wallpaper.util.PickFolderContract
 import com.bnyro.wallpaper.util.str
 import kotlinx.coroutines.Dispatchers
@@ -114,6 +115,7 @@ fun WallpaperChangerPrefDialog(
     var applyImageFilters by remember {
         mutableStateOf(config.applyImageFilters)
     }
+    val imageFilters by ImageFilters.rememberStored()
     var startTimeMillis by remember {
         mutableStateOf(config.startTimeMillis)
     }
@@ -364,7 +366,11 @@ fun WallpaperChangerPrefDialog(
                 CheckboxPref(
                     prefKey = null,
                     title = stringResource(R.string.apply_image_filters),
-                    summary = stringResource(R.string.apply_image_filters_desc),
+                    summary = if (imageFilters.isActive) {
+                        stringResource(R.string.filters_on, imageFilters.describe(context))
+                    } else {
+                        stringResource(R.string.filters_off_desc)
+                    },
                     defaultValue = applyImageFilters
                 ) { newValue ->
                     applyImageFilters = newValue

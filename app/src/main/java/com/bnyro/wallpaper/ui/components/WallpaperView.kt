@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -50,6 +51,7 @@ import com.bnyro.wallpaper.ui.components.dialogs.MultiStateDialog
 import com.bnyro.wallpaper.ui.components.infosheet.WallpaperInfoSheet
 import com.bnyro.wallpaper.ui.models.WallpaperHelperModel
 import com.bnyro.wallpaper.util.FavoritesHelper
+import com.bnyro.wallpaper.util.ImageFilters
 import com.bnyro.wallpaper.util.ImageHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,6 +83,7 @@ fun WallpaperView(
     }
 
     var cachedBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    val imageFilters by ImageFilters.rememberStored()
 
     val saveImageLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("image/png")
@@ -150,19 +153,28 @@ fun WallpaperView(
                     .align(Alignment.TopCenter),
                 visible = showUi
             ) {
-                WallpaperViewTopBar(
-                    onClickBack = onClickBack,
-                    onClickInfo = {
-                        showInfoSheet = true
-                    },
-                    onClickTags = if (liked) {
-                        { showTagsDialog = true }
-                    } else {
-                        null
-                    },
-                    tagCount = storedWallpaper?.tags?.size ?: 0,
-                    title = wallpaper.title ?: stringResource(id = R.string.wallpaper)
-                )
+                Column {
+                    WallpaperViewTopBar(
+                        onClickBack = onClickBack,
+                        onClickInfo = {
+                            showInfoSheet = true
+                        },
+                        onClickTags = if (liked) {
+                            { showTagsDialog = true }
+                        } else {
+                            null
+                        },
+                        tagCount = storedWallpaper?.tags?.size ?: 0,
+                        title = wallpaper.title ?: stringResource(id = R.string.wallpaper)
+                    )
+                    // the Edit filters stay on for every wallpaper, so make that visible
+                    FiltersOnBanner(
+                        filters = imageFilters,
+                        onReset = { ImageFilters.reset() },
+                        onClick = { showEditView = true },
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    )
+                }
             }
             val scope = rememberCoroutineScope()
 

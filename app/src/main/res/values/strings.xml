@@ -35,6 +35,9 @@
     <string name="brightness">Brightness</string>
     <string name="hue">Hue</string>
     <string name="reset">Reset</string>
+    <string name="filters_on">Filters on: %1$s</string>
+    <string name="filters_on_desc">Filters stay on for every wallpaper until you reset them. They\'re used when you save a wallpaper, apply it from Edit, and by wallpaper changer rules that apply image filters.</string>
+    <string name="filters_off_desc">No filters are on. Set them in a wallpaper\'s Edit sheet.</string>
     <!-- Preference categories -->
     <string name="general">General</string>
     <string name="cache">Cache</string>

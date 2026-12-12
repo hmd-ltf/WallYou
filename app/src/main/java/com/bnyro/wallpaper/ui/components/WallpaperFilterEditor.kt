@@ -20,6 +20,8 @@ import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +50,7 @@ import com.bnyro.wallpaper.ui.components.prefs.CheckboxPref
 import com.bnyro.wallpaper.ui.components.prefs.ListPreference
 import com.bnyro.wallpaper.ui.models.WallpaperHelperModel
 import com.bnyro.wallpaper.util.BitmapProcessor
+import com.bnyro.wallpaper.util.ImageFilters
 import com.bnyro.wallpaper.util.Preferences
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,6 +111,28 @@ fun WallpaperFilterEditor(
         )
     }
 
+    // the checkboxes keep their own state, so they're recreated when resetting
+    var resetCount by remember { mutableIntStateOf(0) }
+    fun resetFilters() {
+        contrastValue = 1f
+        brightnessValue = 1f
+        hueValue = 1f
+        blurRadius = 0f
+        grayscaleEnabled = false
+        invertEnabled = false
+        resetCount++
+
+        ImageFilters.reset()
+    }
+    val filters = ImageFilters(
+        blur = blurRadius,
+        contrast = contrastValue,
+        brightness = brightnessValue,
+        hue = hueValue,
+        grayscale = grayscaleEnabled,
+        invert = invertEnabled
+    )
+
     // close the editor once the edited wallpaper has been applied,
     // the result ("Applying wallpaper… Success!") is shown by the wallpaper view below
     LaunchedEffect(wallpaperHelperModel.setWallpaperState) {
@@ -128,6 +153,14 @@ fun WallpaperFilterEditor(
                     .padding(horizontal = 10.dp)
                     .navigationBarsPadding()
             ) {
+                FiltersOnBanner(
+                    filters = filters,
+                    onReset = ::resetFilters,
+                    showDescription = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                )
                 ImageFilterSlider(
                     title = stringResource(R.string.blur),
                     value = blurRadius,
@@ -180,32 +213,34 @@ fun WallpaperFilterEditor(
                         }
                     }
                 )
-                CheckboxPref(
-                    prefKey = Preferences.grayscaleKey,
-                    title = stringResource(R.string.grayscale)
-                ) {
-                    grayscaleEnabled = it
+                key(resetCount) {
+                    CheckboxPref(
+                        prefKey = Preferences.grayscaleKey,
+                        title = stringResource(R.string.grayscale)
+                    ) {
+                        grayscaleEnabled = it
+                    }
+                    val resizeMethods = listOf(
+                        R.string.none,
+                        R.string.crop,
+                        R.string.zoom,
+                        R.string.fit_width,
+                        R.string.fit_height
+                    )
+                    CheckboxPref(
+                        prefKey = Preferences.invertKey,
+                        title = stringResource(R.string.invert_wallpaper)
+                    ) {
+                        invertEnabled = it
+                    }
+                    ListPreference(
+                        prefKey = Preferences.resizeMethodKey,
+                        title = stringResource(R.string.resize_method),
+                        entries = resizeMethods.map { stringResource(it) },
+                        values = ResizeMethod.entries.map { it.name },
+                        defaultValue = ResizeMethod.ZOOM.name
+                    )
                 }
-                val resizeMethods = listOf(
-                    R.string.none,
-                    R.string.crop,
-                    R.string.zoom,
-                    R.string.fit_width,
-                    R.string.fit_height
-                )
-                CheckboxPref(
-                    prefKey = Preferences.invertKey,
-                    title = stringResource(R.string.invert_wallpaper)
-                ) {
-                    invertEnabled = it
-                }
-                ListPreference(
-                    prefKey = Preferences.resizeMethodKey,
-                    title = stringResource(R.string.resize_method),
-                    entries = resizeMethods.map { stringResource(it) },
-                    values = ResizeMethod.entries.map { it.name },
-                    defaultValue = ResizeMethod.ZOOM.name
-                )
                 Row(
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     modifier = Modifier
@@ -213,21 +248,9 @@ fun WallpaperFilterEditor(
                         .fillMaxWidth()
                 ) {
                     TextButton(onClick = {
-                        contrastValue = 1f
-                        brightnessValue = 1f
-                        hueValue = 1f
-                        blurRadius = 0f
-                        grayscaleEnabled = false
-                        invertEnabled = false
-
+                        resetFilters()
                         Preferences.edit {
-                            putFloat(Preferences.blurKey, 0f)
-                            putFloat(Preferences.contrastKey, 1f)
-                            putFloat(Preferences.brightnessKey, 1f)
-                            putFloat(Preferences.hueKey, 1f)
                             putString(Preferences.resizeMethodKey, ResizeMethod.CROP.name)
-                            putBoolean(Preferences.grayscaleKey, false)
-                            putBoolean(Preferences.invertKey, false)
                         }
                     }) {
                         Text(text = stringResource(R.string.reset))

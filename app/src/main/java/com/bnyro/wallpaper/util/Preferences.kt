@@ -45,6 +45,12 @@ object Preferences {
         preferences.edit().apply(action).apply()
     }
 
+    fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+
+    fun unregisterListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
+        preferences.unregisterOnSharedPreferenceChangeListener(listener)
+
     fun getApiByRoute(route: String) = App.apis.firstOrNull { it.route == route } ?: App.apis.first()
 
     fun setWallpaperConfigs(configs: List<WallpaperConfig>) {
