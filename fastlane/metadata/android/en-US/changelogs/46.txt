@@ -1,0 +1,5 @@
+What's new:
+* Shows "Filters on" with a Reset button in the wallpaper view, the Edit sheet and the wallpaper changer settings while Edit filters are on, because they stay on for every wallpaper
+* The Edit sheet closes once the edited wallpaper has been applied
+* Preview: the close button no longer covers the clock and date
+* Browse: the last row can scroll clear of the Shuffle and Filter buttons
