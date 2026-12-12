@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bnyro.wallpaper.R
@@ -92,7 +94,8 @@ fun WallpaperPage(
                 wallpapers = viewModel.wallpapers,
                 onClickWallpaper = {
                     selectedIndex = it
-                }
+                },
+                contentPadding = WallpaperPageDefaults.gridContentPadding
             ) {
                 fetchMoreWallpapers()
             }
@@ -149,42 +152,17 @@ fun WallpaperPage(
             }
         }
 
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            SmallFloatingActionButton(
-                onClick = {
-                    selectedIndex =
-                        if (viewModel.wallpapers.isNotEmpty()) Random.nextInt(viewModel.wallpapers.size) else null
-                },
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Shuffle,
-                    contentDescription = null
-                )
-            }
-
-            if (viewModel.api.availableFilters.isNotEmpty() ||
+        WallpaperPageFabs(
+            modifier = Modifier.align(Alignment.BottomEnd),
+            showFilter = viewModel.api.availableFilters.isNotEmpty() ||
                 viewModel.api.supportsTags ||
-                viewModel.api.requiresCommunityName
-            ) {
-                FloatingActionButton(
-                    onClick = {
-                        showFilterDialog = true
-                    }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.FilterList,
-                        contentDescription = null
-                    )
-                }
-            }
-        }
+                viewModel.api.requiresCommunityName,
+            onShuffle = {
+                selectedIndex =
+                    if (viewModel.wallpapers.isNotEmpty()) Random.nextInt(viewModel.wallpapers.size) else null
+            },
+            onFilter = { showFilterDialog = true }
+        )
 
         if (showFilterDialog) {
             FilterDialog(
@@ -198,4 +176,50 @@ fun WallpaperPage(
             }
         }
     }
+}
+
+/** The Shuffle and Filter buttons in the bottom right corner. */
+@Composable
+fun WallpaperPageFabs(
+    modifier: Modifier = Modifier,
+    showFilter: Boolean,
+    onShuffle: () -> Unit,
+    onFilter: () -> Unit
+) {
+    Column(
+        modifier = modifier
+            .padding(16.dp)
+            .testTag(WallpaperPageDefaults.FAB_COLUMN_TAG),
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        SmallFloatingActionButton(
+            onClick = onShuffle,
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+        ) {
+            Icon(
+                imageVector = Icons.Default.Shuffle,
+                contentDescription = null
+            )
+        }
+
+        if (showFilter) {
+            FloatingActionButton(onClick = onFilter) {
+                Icon(
+                    imageVector = Icons.Default.FilterList,
+                    contentDescription = null
+                )
+            }
+        }
+    }
+}
+
+object WallpaperPageDefaults {
+    const val FAB_COLUMN_TAG = "wallpaper_page_fabs"
+
+    /**
+     * Space below the last row of the grid, so that it can be scrolled clear of the
+     * Shuffle and Filter buttons (16 dp padding + 40 dp + 4 dp + 56 dp, plus space) and the tiles' hearts stay reachable.
+     */
+    val gridContentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 136.dp)
 }

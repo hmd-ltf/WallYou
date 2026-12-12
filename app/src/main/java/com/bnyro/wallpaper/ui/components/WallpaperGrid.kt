@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -56,6 +57,7 @@ fun WallpaperGrid(
     wallpapers: List<Wallpaper>,
     onClickWallpaper: (Int) -> Unit,
     onDeleteWallpaper: ((Wallpaper) -> Unit)? = null,
+    contentPadding: PaddingValues = PaddingValues(8.dp),
     onScrollEnd: () -> Unit = {}
 ) {
     val listState = rememberLazyGridState()
@@ -76,7 +78,7 @@ fun WallpaperGrid(
         state = listState,
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(8.dp)
+        contentPadding = contentPadding
     ) {
         itemsIndexed(wallpapers, key = { _, wallpaper -> wallpaper.imgSrc }) { index, wallpaper ->
             var liked by remember {
@@ -147,7 +149,8 @@ fun WallpaperGrid(
                         FilledTonalIconButton(
                             modifier = Modifier
                                 .padding(bottom = 6.dp, end = 6.dp)
-                                .align(Alignment.BottomEnd),
+                                .align(Alignment.BottomEnd)
+                                .testTag("$GRID_HEART_TAG$index"),
                             onClick = { toggleLiked() }) {
                             Icon(
                                 imageVector = if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
@@ -166,3 +169,5 @@ fun WallpaperGrid(
 }
 
 const val MIN_GRID_ITEM_SIZE = 150
+/** Test tag of a tile's heart, followed by the index of the tile. */
+const val GRID_HEART_TAG = "grid_heart_"
