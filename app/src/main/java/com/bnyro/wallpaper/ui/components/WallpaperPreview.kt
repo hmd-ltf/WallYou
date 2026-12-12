@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +72,14 @@ private enum class PreviewMode(val titleRes: Int) {
     LOCK(R.string.lockscreen),
     PLAIN(R.string.wallpaper_only)
 }
+
+const val PREVIEW_CLOCK_TAG = "preview_clock"
+
+/**
+ * Top padding of the clock and date mock-ups, so that they start below the close button
+ * (12 dp padding + 48 dp button + some space).
+ */
+private val mockupTopPadding = 76.dp
 
 private val overlayTextShadow = Shadow(
     color = Color.Black.copy(alpha = 0.5f),
@@ -227,7 +236,8 @@ private fun LockScreenMockup() {
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 72.dp),
+                .padding(top = mockupTopPadding)
+                .testTag(PREVIEW_CLOCK_TAG),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -279,7 +289,8 @@ private fun HomeScreenMockup() {
             text = date,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 28.dp, top = 40.dp),
+                .padding(start = 28.dp, top = mockupTopPadding)
+                .testTag(PREVIEW_CLOCK_TAG),
             style = TextStyle(
                 color = Color.White,
                 fontSize = 22.sp,
