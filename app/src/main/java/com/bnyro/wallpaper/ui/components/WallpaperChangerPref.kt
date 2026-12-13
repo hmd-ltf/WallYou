@@ -34,6 +34,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -75,6 +76,7 @@ fun WallpaperChangerPrefDialog(
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     var wallpaperSource by remember { mutableStateOf(config.source) }
     var wallpaperTarget by remember { mutableStateOf(config.target) }
@@ -133,13 +135,13 @@ fun WallpaperChangerPrefDialog(
         confirmButton = {
             DialogButton(stringResource(android.R.string.ok)) {
                 if (changeInterval == 0) {
-                    context.toast(context.getString(R.string.invalid_time_interval))
+                    context.toast(resources.getString(R.string.invalid_time_interval))
                     return@DialogButton
                 }
 
                 val hasStartAndEndTime = startTimeMillis != null && endTimeMillis != null
                 if (hasStartAndEndTime && startTimeMillis!! == endTimeMillis!!) {
-                    context.toast(context.getString(R.string.invalid_time_interval))
+                    context.toast(resources.getString(R.string.invalid_time_interval))
                     return@DialogButton
                 }
 

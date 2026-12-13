@@ -185,105 +185,6 @@
     </issue>
 
     <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        instanceError = context.getString(R.string.invalid_instance)"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/prefs/AccountPref.kt"
-            line="298"
-            column="41"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        LoginException.Reason.INVALID_CREDENTIALS -> context.getString(R.string.invalid_login)"
-        errorLine2="                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/prefs/AccountPref.kt"
-            line="302"
-            column="70"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        LoginException.Reason.INVALID_TWO_FACTOR_TOKEN -> context.getString(R.string.invalid_two_factor_code)"
-        errorLine2="                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/prefs/AccountPref.kt"
-            line="303"
-            column="75"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        LoginException.Reason.EMAIL_NOT_VERIFIED -> context.getString(R.string.email_not_verified)"
-        errorLine2="                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/prefs/AccountPref.kt"
-            line="304"
-            column="69"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        LoginException.Reason.ACCOUNT_NOT_APPROVED -> context.getString(R.string.account_not_approved)"
-        errorLine2="                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/prefs/AccountPref.kt"
-            line="305"
-            column="71"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    context.toast(context.getString(R.string.invalid_time_interval))"
-        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/WallpaperChangerPref.kt"
-            line="136"
-            column="35"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    context.toast(context.getString(R.string.invalid_time_interval))"
-        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/WallpaperChangerPref.kt"
-            line="142"
-            column="35"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="        context.toast(context.getString(R.string.theme_color_applied))"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/WallpaperThemeSheet.kt"
-            line="224"
-            column="23"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                configs.isEmpty() -> context.toast(context.getString(R.string.no_wallpaper_changer_rules))"
-        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ui/components/WallpaperThemeSheet.kt"
-            line="232"
-            column="52"/>
-    </issue>
-
-    <issue
         id="SuspiciousModifierThen"
         message="Using Modifier.then with a Modifier factory function with an implicit receiver"
         errorLine1="    pointerInput(Unit) {"
@@ -304,7 +205,6 @@
             line="56"
             column="5"/>
     </issue>
-
 
     <issue
         id="Aligned16KB"

@@ -64,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bnyro.wallpaper.R
@@ -215,13 +216,14 @@ fun WallpaperThemeSheet(
 @Composable
 private fun UseInWallpaperChangerButton(seedColor: Int) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var configsToChoose by remember { mutableStateOf<List<WallpaperConfig>?>(null) }
 
     fun applyTo(configId: Int) {
         val configs = Preferences.getWallpaperConfigs()
         configs.firstOrNull { it.id == configId }?.themeColor = seedColor
         Preferences.setWallpaperConfigs(configs)
-        context.toast(context.getString(R.string.theme_color_applied))
+        context.toast(resources.getString(R.string.theme_color_applied))
     }
 
     OutlinedButton(
@@ -229,7 +231,7 @@ private fun UseInWallpaperChangerButton(seedColor: Int) {
         onClick = {
             val configs = Preferences.getWallpaperConfigs()
             when {
-                configs.isEmpty() -> context.toast(context.getString(R.string.no_wallpaper_changer_rules))
+                configs.isEmpty() -> context.toast(resources.getString(R.string.no_wallpaper_changer_rules))
                 configs.size == 1 -> applyTo(configs.first().id)
                 else -> configsToChoose = configs
             }

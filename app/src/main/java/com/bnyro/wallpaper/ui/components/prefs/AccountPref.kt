@@ -35,7 +35,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -248,7 +248,7 @@ private fun PasswordLoginDialog(
     onLoggedIn: (LoginSession) -> Unit,
     onDismissRequest: () -> Unit
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
 
     var instance by remember { mutableStateOf("") }
@@ -295,14 +295,14 @@ private fun PasswordLoginDialog(
                     }
 
                     LoginException.Reason.INVALID_INSTANCE -> {
-                        instanceError = context.getString(R.string.invalid_instance)
+                        instanceError = resources.getString(R.string.invalid_instance)
                     }
 
                     else -> error = when (e.reason) {
-                        LoginException.Reason.INVALID_CREDENTIALS -> context.getString(R.string.invalid_login)
-                        LoginException.Reason.INVALID_TWO_FACTOR_TOKEN -> context.getString(R.string.invalid_two_factor_code)
-                        LoginException.Reason.EMAIL_NOT_VERIFIED -> context.getString(R.string.email_not_verified)
-                        LoginException.Reason.ACCOUNT_NOT_APPROVED -> context.getString(R.string.account_not_approved)
+                        LoginException.Reason.INVALID_CREDENTIALS -> resources.getString(R.string.invalid_login)
+                        LoginException.Reason.INVALID_TWO_FACTOR_TOKEN -> resources.getString(R.string.invalid_two_factor_code)
+                        LoginException.Reason.EMAIL_NOT_VERIFIED -> resources.getString(R.string.email_not_verified)
+                        LoginException.Reason.ACCOUNT_NOT_APPROVED -> resources.getString(R.string.account_not_approved)
                         else -> e.localizedMessage ?: e.toString()
                     }
                 }
