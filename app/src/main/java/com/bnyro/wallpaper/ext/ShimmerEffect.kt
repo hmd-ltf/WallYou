@@ -45,7 +45,7 @@ fun Modifier.shimmer(length: Float): Modifier = composed {
         start = Offset(x = startOffset, y = startOffset),
         end = Offset(x = endOffset, y = endOffset)
     )
-    this.then(background(brush))
+    Modifier.background(brush)
 }
 
 @Preview

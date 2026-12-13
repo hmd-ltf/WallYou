@@ -305,16 +305,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="SuspiciousModifierThen"
-        message="Using Modifier.then with a Modifier factory function with an implicit receiver"
-        errorLine1="    this.then(background(brush))"
-        errorLine2="              ~~~~~~~~~~">
-        <location
-            file="src/main/java/com/bnyro/wallpaper/ext/ShimmerEffect.kt"
-            line="48"
-            column="15"/>
-    </issue>
 
     <issue
         id="Aligned16KB"
