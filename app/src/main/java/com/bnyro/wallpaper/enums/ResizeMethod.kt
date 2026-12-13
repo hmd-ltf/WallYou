@@ -5,5 +5,10 @@ enum class ResizeMethod {
     CROP,
     ZOOM,
     FIT_WIDTH,
-    FIT_HEIGHT,
+    FIT_HEIGHT;
+
+    companion object {
+        /** Used when no resize method was chosen yet, and restored by the Edit sheet's Reset. */
+        val DEFAULT = ZOOM
+    }
 }

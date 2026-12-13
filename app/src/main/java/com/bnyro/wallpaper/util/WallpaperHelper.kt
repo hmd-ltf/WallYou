@@ -101,7 +101,7 @@ object WallpaperHelper {
     private fun resizeBitmapByPreference(context: Context, bitmap: Bitmap): Bitmap {
         val resizeMethod = Preferences.getString(
             Preferences.resizeMethodKey,
-            ResizeMethod.ZOOM.name
+            ResizeMethod.DEFAULT.name
         ).let { ResizeMethod.valueOf(it) }
 
         val (width, height) = getMetrics(context)

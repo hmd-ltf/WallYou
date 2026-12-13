@@ -238,7 +238,7 @@ fun WallpaperFilterEditor(
                         title = stringResource(R.string.resize_method),
                         entries = resizeMethods.map { stringResource(it) },
                         values = ResizeMethod.entries.map { it.name },
-                        defaultValue = ResizeMethod.ZOOM.name
+                        defaultValue = ResizeMethod.DEFAULT.name
                     )
                 }
                 Row(
@@ -250,7 +250,7 @@ fun WallpaperFilterEditor(
                     TextButton(onClick = {
                         resetFilters()
                         Preferences.edit {
-                            putString(Preferences.resizeMethodKey, ResizeMethod.CROP.name)
+                            putString(Preferences.resizeMethodKey, ResizeMethod.DEFAULT.name)
                         }
                     }) {
                         Text(text = stringResource(R.string.reset))

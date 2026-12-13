@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
@@ -16,11 +17,13 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bnyro.wallpaper.db.obj.Wallpaper
 import com.bnyro.wallpaper.enums.MultiState
+import com.bnyro.wallpaper.enums.ResizeMethod
 import com.bnyro.wallpaper.ui.components.FILTERS_ON_BANNER_TAG
 import com.bnyro.wallpaper.ui.components.GRID_HEART_TAG
 import com.bnyro.wallpaper.ui.components.PREVIEW_CLOCK_TAG
@@ -34,6 +37,7 @@ import com.bnyro.wallpaper.ui.pages.WallpaperPageFabs
 import com.bnyro.wallpaper.util.ImageFilters
 import com.bnyro.wallpaper.util.Preferences
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -52,7 +56,10 @@ class FixRoundUiTest {
 
     @Before
     @After
-    fun resetFilters() = ImageFilters.reset()
+    fun resetFilters() {
+        ImageFilters.reset()
+        Preferences.edit { remove(Preferences.resizeMethodKey) }
+    }
 
     private fun bounds(tag: String): Rect = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
@@ -148,5 +155,35 @@ class FixRoundUiTest {
 
         rule.onNodeWithTag(FILTERS_ON_BANNER_TAG).assertDoesNotExist()
         assertFalse(ImageFilters.fromPrefs().isActive)
+    }
+
+    @Test
+    fun editResetRestoresTheDefaultResizeMethod() {
+        Preferences.edit { putString(Preferences.resizeMethodKey, ResizeMethod.FIT_WIDTH.name) }
+        val model = WallpaperHelperModel(app)
+        rule.setContent {
+            MaterialTheme {
+                WallpaperFilterEditor(
+                    wallpaper = wallpaper,
+                    bitmap = Bitmap.createBitmap(90, 160, Bitmap.Config.ARGB_8888),
+                    wallpaperHelperModel = model
+                ) {}
+            }
+        }
+        rule.onNodeWithText(app.getString(R.string.fit_width)).assertExists()
+
+        // no filter is on, so the "Filters on" box (with its own Reset) isn't shown
+        rule.onNodeWithTag(FILTERS_ON_BANNER_TAG).assertDoesNotExist()
+        rule.onNodeWithText(app.getString(R.string.reset))
+            .performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+
+        // the default is Zoom (keeps aspect ratio); Reset used to set Crop
+        assertEquals(
+            ResizeMethod.ZOOM.name,
+            Preferences.getString(Preferences.resizeMethodKey, "unset")
+        )
+        rule.onNodeWithText(app.getString(R.string.zoom)).assertExists()
+        rule.onNodeWithText(app.getString(R.string.fit_width)).assertDoesNotExist()
     }
 }

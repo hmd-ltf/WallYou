@@ -103,7 +103,7 @@ fun WallpaperPreview(
 
     // mirror how the wallpaper gets resized when applying it, see [WallpaperHelper]
     val contentScale = remember {
-        val resizeMethod = Preferences.getString(Preferences.resizeMethodKey, ResizeMethod.ZOOM.name)
+        val resizeMethod = Preferences.getString(Preferences.resizeMethodKey, ResizeMethod.DEFAULT.name)
         // the system always scales the wallpaper to fill the screen, except when it's stretched to the exact size
         if (resizeMethod == ResizeMethod.CROP.name) ContentScale.FillBounds else ContentScale.Crop
     }
