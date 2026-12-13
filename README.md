@@ -50,14 +50,23 @@ Download the signed APK from the latest GitHub release, or add this repository t
 
 Every version is published on the [Releases page](https://github.com/hmd-ltf/WallYou/releases) with a signed APK (`WallYou-vX.Y.apk`) and the list of changes since the previous release. Download the APK on your phone and open it to install or update.
 
-### What's new in v18.0
+### What's new in v19.1
 
-- Wallhaven: select several categories, purities, aspect ratios and resolutions at once
-- Wallhaven: new minimum resolution, color, toplist range and "Hot" sorting filters
-- Tags: popular tag suggestions, excluded tags and adding several tags at once
-- Log in to Wallhaven with your API key in the settings to unlock NSFW wallpapers
-- Preview how a wallpaper looks on your home and lock screen before applying it
-- See the Material You theme Android would generate from a wallpaper
+- A "Filters on" box with a Reset button shows wherever Edit filters are on, since they stay on for every wallpaper
+- The Edit sheet closes once the edited wallpaper has been applied
+- Preview: the close button no longer covers the clock and date
+- Browse: the last row can scroll clear of the Shuffle and Filter buttons
+
+### What's new in v19.0
+
+- Log in to Unsplash with a developer Access Key, and to Lemmy with your account and instance
+- Favorites are saved on your device and work without internet
+- Recently applied wallpapers are kept offline, so you can still save or like them later
+- Tag your favorites, filter them by tag and let the wallpaper changer only use some tags
+- Wallpaper changer: only use wallpapers that generate a Material You theme of a chosen color
+- Search every source by tags, and exclude tags with a leading "-"
+- Messages instead of endless loading when nothing was found or loading failed
+- Fixed crashes in the wallpaper changer settings and at the end of the Google Pixel list
 
 ### Publishing a release
 
