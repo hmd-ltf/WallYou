@@ -15,8 +15,8 @@ android {
         applicationId = "com.bnyro.wallpaper"
         minSdk = 24
         targetSdk = 36
-        versionCode = 46
-        versionName = "19.1"
+        versionCode = 47
+        versionName = "19.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

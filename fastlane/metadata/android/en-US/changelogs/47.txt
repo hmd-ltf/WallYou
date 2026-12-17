@@ -1,0 +1,2 @@
+What's new:
+* Edit: Reset now also sets the resize method back to the default, Zoom (keeps aspect ratio), instead of Crop

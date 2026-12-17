@@ -50,6 +50,10 @@ Download the signed APK from the latest GitHub release, or add this repository t
 
 Every version is published on the [Releases page](https://github.com/hmd-ltf/WallYou/releases) with a signed APK (`WallYou-vX.Y.apk`) and the list of changes since the previous release. Download the APK on your phone and open it to install or update.
 
+### What's new in v19.2
+
+- Edit: Reset now also sets the resize method back to the default, Zoom (keeps aspect ratio), instead of Crop
+
 ### What's new in v19.1
 
 - A "Filters on" box with a Reset button shows wherever Edit filters are on, since they stay on for every wallpaper
